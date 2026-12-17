@@ -12,4 +12,4 @@ const SUBJECT_GROUPS = [
   { label: 'Năm 2', subjects: ['triet_hoc', 'pldc'] },
 ];
 const SUBJECT_ORDER = SUBJECT_GROUPS.flatMap(g => g.subjects);
-const DEFAULT_SUBJECT = 'ktct';
+const DEFAULT_SUBJECT = 'mmt';

@@ -1,10 +1,10 @@
 # Test Practice PTIT
 
 > Trắc nghiệm PTIT — multi-subject. Currently ships:
-> - **Kinh tế chính trị Mác - Lênin** (default) — 463 câu, chia 6 chương
+> - **Kinh tế chính trị Mác - Lênin** — 463 câu, chia 6 chương
 > - **Triết học Mác - Lênin** — 481 câu, chia 3 chương
 > - **Cơ sở dữ liệu** (thầy Hóa) — 224 câu
-> - **Mạng máy tính** (Azota) — 300 câu (tiếng Anh), chia 5 chương
+> - **Mạng máy tính** (Azota, default) — 300 câu (tiếng Anh), chia 5 chương
 > - **Pháp Luật Đại Cương** — 421 câu
 
 ## Tính năng

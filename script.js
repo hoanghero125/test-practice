@@ -21,6 +21,13 @@ function shuffle(a) {
   }
   return a;
 }
+// Options like "Both A and C", "Cả A, B, C", "All of the above", "Tất cả đều sai" refer to
+// other options by letter/position, so their question must keep the original option order.
+const OPT_REF_LETTERS = /(^|[^\p{L}])[A-E]\s*(,|&|and|or|nor|và|hoặc)\s*[A-E](?!\p{L})/u;
+const OPT_REF_WORDS = /above|both|neither|none|all of|all three|all are|any of|the others|các (phương án|đáp án|câu|ý) trên|cả hai|cả ba|cả bốn|đều đúng|đều sai|đều không đúng|đếu đúng/iu;
+function refersToOtherOptions(opts) {
+  return opts.some(o => OPT_REF_LETTERS.test(o.text) || OPT_REF_WORDS.test(o.text));
+}
 
 function getRanges(bs) {
   const qs = currentQs();
@@ -273,7 +280,7 @@ function startQuiz() {
 
   quizQs = batch.map(q => {
     let opts = ['a', 'b', 'c', 'd', 'e'].filter(k => q[k]).map(k => ({ key: k, text: q[k] }));
-    if (shuffleA) opts = shuffle(opts);
+    if (shuffleA && !refersToOtherOptions(opts)) opts = shuffle(opts);
     return { num: q.num, question: q.q, opts, ans: q.ans };
   });
 

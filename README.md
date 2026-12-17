@@ -12,7 +12,7 @@
 - Multi-môn: dropdown nhóm theo năm — **Năm 3**: KTCT, CSDL, MMT · **Năm 2**: Triết, PLĐC
 - Chế độ: Theo thứ tự / Ngẫu nhiên
 - Số câu: 25 / 50 / 100 / Tất cả / **Theo chương** (Triết, KTCT, MMT)
-- Xáo thứ tự câu hỏi / đáp án
+- Xáo thứ tự câu hỏi / đáp án (câu có phương án tham chiếu như "Both A and C", "Cả A, B, C", "All of the above", "Tất cả đều sai" giữ nguyên thứ tự đáp án)
 - Câu có 2–5 phương án; câu nhiều đáp án đúng ("Chọn 2 đáp án"): chọn/bỏ chọn tự do, bấm **Xác nhận** để chấm, chỉ đúng khi chọn trúng tất cả và không thừa
 - Light/dark mode toggle
 - Review chi tiết sau khi làm bài (lọc Đúng/Sai)

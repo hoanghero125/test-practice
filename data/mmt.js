@@ -1158,7 +1158,7 @@ window.SUBJECTS_DATA.mmt = {
     a: "The protocol version is placed in every message",
     b: "All headers are text (ASCII)",
     c: "All data is sent as text",
-    d: "A and B",
+    d: "Both A and B",
     ans: "d",
     chapter: "ch2",
   },

@@ -21,12 +21,30 @@ function shuffle(a) {
   }
   return a;
 }
-// Options like "Both A and C", "Cả A, B, C", "All of the above", "Tất cả đều sai" refer to
-// other options by letter/position, so their question must keep the original option order.
-const OPT_REF_LETTERS = /(^|[^\p{L}])[A-E]\s*(,|&|and|or|nor|và|hoặc)\s*[A-E](?!\p{L})/u;
-const OPT_REF_WORDS = /above|both|neither|none|all of|all three|all are|any of|the others|các (phương án|đáp án|câu|ý) trên|cả hai|cả ba|cả bốn|đều đúng|đều sai|đều không đúng|đếu đúng/iu;
-function refersToOtherOptions(opts) {
-  return opts.some(o => OPT_REF_LETTERS.test(o.text) || OPT_REF_WORDS.test(o.text));
+// Options that refer to other options: by letter ("Both A and C", "Cả A, B, C đều sai") or by
+// position ("All of the above", "Tất cả đều sai"). The patterns match the whole option so that
+// e.g. CSDL attribute lists ("{A, B, C}", "SELECT A, B") are never mistaken for references.
+const OPT_LETTER_REF = /^((?:[Bb]oth|[Nn]either|[Aa]ny of|[Aa]ll of|[Cc]ả|[Gg]ồm)\s+)([A-E](?:\s*(?:,|and|or|nor|và|hoặc)\s*[A-E])+)(\s*(?:are correct|are wrong|đều đúng|đều sai|sai|là đúng|, alone or combined)?\.?)$/;
+const OPT_META = [
+  /^(all|none) of (the )?(above|others?|other three)\.?$/i,
+  /^(neither|both|none|all three|all are (correct|wrong)|both are (correct|wrong)|both cases|neither case)\.?$/i,
+  /^(tất cả|các)\s.*(đều|đếu)\s+(không\s+)?(đúng|sai)\.?$/iu,
+  /^tất cả các (phương án|đáp án) trên\.?$/iu,
+];
+const isRefOption = t => OPT_LETTER_REF.test(t.trim()) || OPT_META.some(r => r.test(t.trim()));
+
+// Shuffle the content options, keep reference options last (in their original order), and
+// rewrite letter references to the letters the referenced options end up at.
+function shuffleOptions(opts) {
+  const ordered = [...shuffle(opts.filter(o => !isRefOption(o.text))), ...opts.filter(o => isRefOption(o.text))];
+  const label = Object.fromEntries(ordered.map((o, i) => [o.key, 'ABCDE'[i]]));
+  return ordered.map(o => {
+    const m = o.text.trim().match(OPT_LETTER_REF);
+    if (!m) return o;
+    const letters = m[2].match(/[A-E]/g).map(l => label[l.toLowerCase()]).sort();
+    let i = 0;
+    return { ...o, text: m[1] + m[2].replace(/[A-E]/g, () => letters[i++]) + m[3] };
+  });
 }
 
 function getRanges(bs) {
@@ -280,7 +298,7 @@ function startQuiz() {
 
   quizQs = batch.map(q => {
     let opts = ['a', 'b', 'c', 'd', 'e'].filter(k => q[k]).map(k => ({ key: k, text: q[k] }));
-    if (shuffleA && !refersToOtherOptions(opts)) opts = shuffle(opts);
+    if (shuffleA) opts = shuffleOptions(opts);
     return { num: q.num, question: q.q, opts, ans: q.ans };
   });
 

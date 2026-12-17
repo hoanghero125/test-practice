@@ -2355,7 +2355,7 @@ window.SUBJECTS_DATA.mmt = {
   {
     num: 236,
     q: "In IPv4, class B has how many usable NetIDs/HostIDs?",
-    a: "2^11 / 2^11 - 2",
+    a: "2^11 / 2^21 - 2",
     b: "2^14 / 2^16 - 2",
     c: "2^13 / 2^19 - 2",
     d: "2^10 / 2^22 - 2",

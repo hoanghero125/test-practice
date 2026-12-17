@@ -460,7 +460,7 @@ window.SUBJECTS_DATA.mmt = {
     b: "A measure of the range of frequencies the link can carry",
     c: "A measure of signal weakening on the link",
     d: "A measure of how external electromagnetic noise affects the signal",
-    ans: "b",
+    ans: "a",
     chapter: "ch1",
   },
   {

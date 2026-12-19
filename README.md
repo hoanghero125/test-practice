@@ -4,7 +4,7 @@
 > - **Kinh tế chính trị Mác - Lênin** — 463 câu, chia 6 chương
 > - **Triết học Mác - Lênin** — 481 câu, chia 3 chương
 > - **Cơ sở dữ liệu** (thầy Hóa) — 224 câu
-> - **Mạng máy tính** (Azota, default) — 300 câu (tiếng Anh), chia 5 chương
+> - **Mạng máy tính** (default) — 349 câu (tiếng Anh), chia 5 chương
 > - **Pháp Luật Đại Cương** — 421 câu
 
 ## Tính năng
@@ -29,14 +29,14 @@ data/
   triet_hoc.js          # Triết học questions (with chapter field on each)
   ktct.js               # Kinh tế chính trị questions (with chapter field on each)
   csdl.js               # Cơ sở dữ liệu questions
-  mmt.js                # Mạng máy tính (Azota) questions (with chapter field on each)
+  mmt.js                # Mạng máy tính questions (with chapter field on each)
 scripts/
   generate_quiz.py      # PDF → data/<subject>.js (subject object form)
   parse_triet_hoc.py    # Mistral OCR markdown → data/triet_hoc.js
   parse_ktct.py         # Ngân-hàng-KTCTML.pdf → data/ktct.js
   parse_csdl.py         # 240_cau_li_thuyet_CSDL_HÓA.pdf (red = answer) → scripts/csdl_raw.json
   build_csdl.py         # csdl_raw.json + dedupe/OCR/answer fixes → data/csdl.js
-  build_mmt.py          # Computer-Networks-QA.csv → data/mmt.js
+  build_mmt.py          # Computer-Networks-QA.csv + Computer-Networks-QA-bo-sung.csv → data/mmt.js
   parse_pdf.py          # older text-only parser
 question/
   430_questions.csv     # legacy CSV

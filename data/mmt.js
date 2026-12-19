@@ -1064,7 +1064,7 @@ window.SUBJECTS_DATA.mmt = {
   },
   {
     num: 107,
-    q: "Which tool displays per-layer packet analysis like this: [+] Frame 2 (228 bytes on wire, 228 bytes captured) [+] Ethernet II, Src: Microsof_2a:45:d2 (00:03:ff:2a:45:d2), Dst: Broadcast (ff:ff:ff:ff:ff:ff) [+] Internet Protocol, Src: 192.168.0.122, Dst: 192.168.0.255 [+] User Datagram Protocol, Src Port: netbios-dgm (138), Dst Port: netbios-dgm (138) [-] NetBIOS Datagram Service",
+    q: "Which tool displays per-layer packet analysis like this:\n[+] Frame 2 (228 bytes on wire, 228 bytes captured)\n[+] Ethernet II, Src: Microsof_2a:45:d2 (00:03:ff:2a:45:d2), Dst: Broadcast (ff:ff:ff:ff:ff:ff)\n[+] Internet Protocol, Src: 192.168.0.122, Dst: 192.168.0.255\n[+] User Datagram Protocol, Src Port: netbios-dgm (138), Dst Port: netbios-dgm (138)\n[-] NetBIOS Datagram Service",
     a: "Ping",
     b: "Tracert",
     c: "Netstat",
@@ -2094,7 +2094,7 @@ window.SUBJECTS_DATA.mmt = {
   },
   {
     num: 210,
-    q: "Which command produces this output: Proto Local Address Foreign Address State / TCP 0.0.0.0:7 nam-PC:0 LISTENING / TCP 0.0.0.0:9 nam-PC:0 LISTENING / TCP 0.0.0.0:13 nam-PC:0 LISTENING / TCP 0.0.0.0:17 nam-PC:0 LISTENING",
+    q: "Which command produces this output:\nProto   Local Address   Foreign Address   State\nTCP   0.0.0.0:7   nam-PC:0   LISTENING\nTCP   0.0.0.0:9   nam-PC:0   LISTENING\nTCP   0.0.0.0:13   nam-PC:0   LISTENING\nTCP   0.0.0.0:17   nam-PC:0   LISTENING",
     a: "Ping",
     b: "Tracert",
     c: "Netstat",
@@ -2854,7 +2854,7 @@ window.SUBJECTS_DATA.mmt = {
   },
   {
     num: 286,
-    q: "Which command produces this output: Reply from 74.125.128.102: byte=32 time=50ms TTL=45 (×4) … Packets: Sent = 4, Received = 4, Lost = 0 <0% lost>",
+    q: "Which command produces this output:\nReply from 74.125.128.102: byte=32 time=50ms TTL=45 (×4)\n…\nPackets: Sent = 4, Received = 4, Lost = 0 <0% lost>",
     a: "Ping",
     b: "Tracert",
     c: "Telnet",
@@ -2864,7 +2864,7 @@ window.SUBJECTS_DATA.mmt = {
   },
   {
     num: 287,
-    q: "Which command produces this output: 1 <1 ms <1 ms <1 ms routerA [172.16.9.1] / 2 1 ms 1 ms 1 ms routerB [203.162.39.97] / 3 30 ms 9 ms 47 ms serverX [203.162.204.21]",
+    q: "Which command produces this output:\n1   <1 ms   <1 ms   <1 ms   routerA [172.16.9.1]\n2   1 ms   1 ms   1 ms   routerB [203.162.39.97]\n3   30 ms   9 ms   47 ms   serverX [203.162.204.21]",
     a: "Ping",
     b: "Ping -a",
     c: "Tracert",
@@ -2894,7 +2894,7 @@ window.SUBJECTS_DATA.mmt = {
   },
   {
     num: 290,
-    q: "Given this \"route print\" output on host X: Network Destination | Netmask | Gateway | Interface | Metric — 0.0.0.0 | 0.0.0.0 | 172.16.9.1 | 172.16.9.12 | 20; 127.0.0.0 | 255.0.0.0 | 127.0.0.1 | 127.0.0.1 | 1; 172.16.9.0 | 255.255.255.0 | 172.16.9.12 | 172.16.9.12 | 20; 172.16.9.12 | 255.255.255.255 | 127.0.0.1 | 127.0.0.1 | 20. Host X's IP address is:",
+    q: "Given this \"route print\" output on host X:\nNetwork Destination | Netmask | Gateway | Interface | Metric\n0.0.0.0 | 0.0.0.0 | 172.16.9.1 | 172.16.9.12 | 20\n127.0.0.0 | 255.0.0.0 | 127.0.0.1 | 127.0.0.1 | 1\n172.16.9.0 | 255.255.255.0 | 172.16.9.12 | 172.16.9.12 | 20\n172.16.9.12 | 255.255.255.255 | 127.0.0.1 | 127.0.0.1 | 20\nHost X's IP address is:",
     a: "0.0.0.0",
     b: "172.16.9.12",
     c: "127.0.0.1",

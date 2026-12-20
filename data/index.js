@@ -10,6 +10,7 @@ const SUBJECTS = (window.SUBJECTS_DATA && window.SUBJECTS_DATA.triet_hoc)
 const SUBJECT_GROUPS = [
   { label: 'Năm 3', subjects: ['ktct', 'csdl', 'mmt'] },
   { label: 'Năm 2', subjects: ['triet_hoc', 'pldc'] },
+  { label: 'Huawei ICT', subjects: ['huawei'] },
 ];
 const SUBJECT_ORDER = SUBJECT_GROUPS.flatMap(g => g.subjects);
 const DEFAULT_SUBJECT = 'mmt';

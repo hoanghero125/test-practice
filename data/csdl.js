@@ -1870,7 +1870,7 @@ window.SUBJECTS_DATA.csdl = {
     q: "Một thực thể yếu:",
     a: "phải tham gia toàn phần vào một mối liên kết xác định (identifying relationship)",
     b: "không có (các) thuộc tính khóa",
-    c: "cả (a) và (b)",
+    c: "Cả A và B",
     d: "Tất cả các phương án trên đều sai",
     ans: "c",
   },

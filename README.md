@@ -4,7 +4,7 @@
 > - **Kinh tế chính trị Mác - Lênin** — 463 câu, chia 6 chương
 > - **Triết học Mác - Lênin** — 481 câu, chia 3 chương
 > - **Cơ sở dữ liệu** (thầy Hóa, default) — 224 câu (tiếng Việt), có giải thích đáp án
-> - **Mạng máy tính** — 349 câu (tiếng Anh), chia 5 chương
+> - **Mạng máy tính** — 349 câu (tiếng Anh), chia 5 chương, có giải thích đáp án
 > - **Pháp Luật Đại Cương** — 421 câu
 
 ## Tính năng
@@ -14,7 +14,7 @@
 - Số câu: 25 / 50 / 100 / Tất cả / **Theo chương** (Triết, KTCT, MMT)
 - Xáo thứ tự câu hỏi / đáp án — phương án tham chiếu ("Both A and C", "Cả A, B, C", "All of the above", "Tất cả đều sai") luôn ở cuối, chữ cái được đánh lại theo vị trí sau khi xáo
 - Câu có 2–5 phương án; câu nhiều đáp án đúng ("Chọn 2 đáp án"): chọn/bỏ chọn tự do, bấm **Xác nhận** để chấm, chỉ đúng khi chọn trúng tất cả và không thừa
-- **Giải thích đáp án**: chấm xong mỗi câu sẽ hiện kết quả, đáp án đúng (theo chữ cái đang hiển thị) và phần giải thích vì sao đúng/sai (hiện có cho CSDL)
+- **Giải thích đáp án**: chấm xong mỗi câu sẽ hiện kết quả, đáp án đúng (theo chữ cái đang hiển thị) và phần giải thích vì sao đúng/sai (hiện có cho CSDL, Mạng máy tính, Huawei ICT)
 - **Đi lùi / xem lại**: nút "← Câu trước" để xem lại câu đã làm (đã khoá, không chấm lại); chỉ tiến sang câu sau khi câu hiện tại đã làm
 - **Phím tắt** (máy tính): `1`–`5` chọn A–E (câu nhiều đáp án: bật/tắt), `Enter` xác nhận / câu tiếp, `←` `→` chuyển câu
 - Bảng dữ liệu dạng văn bản trong đề (dòng tiêu đề + dòng `-----`) được hiển thị thành bảng
@@ -36,6 +36,8 @@ data/
   mmt.js                # Mạng máy tính questions (with chapter field on each)
   explain/
     csdl.js             # Giải thích đáp án CSDL: EXPLAIN_DATA.csdl[num] = { p: đầu câu hỏi, e: giải thích }
+    mmt.js              # Giải thích đáp án Mạng máy tính (tiếng Việt, đối chiếu slide môn học)
+    huawei.js           # Giải thích đáp án Huawei ICT
 scripts/
   generate_quiz.py      # PDF → data/<subject>.js (subject object form)
   parse_triet_hoc.py    # Mistral OCR markdown → data/triet_hoc.js

@@ -843,7 +843,7 @@ window.EXPLAIN_DATA.csdl = {
  },
  "211": {
   "p": "Một thực thể yếu:",
-  "e": "Thực thể yếu không có thuộc tính khóa riêng đủ để xác định nó (chỉ có thể có khóa bộ phận/phân biệt), nên phải dựa vào thực thể chủ (owner) thông qua mối liên kết xác định. Vì mỗi thực thể yếu phải gắn với một thực thể chủ, nó tham gia toàn phần vào mối liên kết xác định đó. Cả (a) và (b) đều đúng nên «Tất cả các phương án trên đều sai» là sai."
+  "e": "Thực thể yếu không có thuộc tính khóa riêng đủ để xác định nó (chỉ có thể có khóa bộ phận/phân biệt), nên phải dựa vào thực thể chủ (owner) thông qua mối liên kết xác định. Vì mỗi thực thể yếu phải gắn với một thực thể chủ, nó tham gia toàn phần vào mối liên kết xác định đó. Cả hai ý (tham gia toàn phần vào mối liên kết xác định, và không có thuộc tính khóa riêng) đều đúng, nên phương án gộp cả hai là đáp án và «Tất cả các phương án trên đều sai» là sai."
  },
  "212": {
   "p": "Cho quan hệ R(XYZT) với các phụ thuộc hà",

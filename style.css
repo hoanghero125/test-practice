@@ -308,6 +308,9 @@ body{
 .rev-status.sbad{color:var(--wrong);background:var(--wrong-bg);border:1px solid var(--wrong-border)}
 
 .rev-q{font-size:14px;line-height:1.6;color:var(--text);margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.data-tbl{border-collapse:collapse;margin:4px 0;font-variant-numeric:tabular-nums;white-space:normal}
+.data-tbl th,.data-tbl td{border:1px solid var(--border2);padding:1px 14px;text-align:center;line-height:1.6}
+.data-tbl th{color:var(--gold);font-weight:600;background:var(--surface2)}
 
 .rev-answers{display:flex;flex-direction:column;gap:7px}
 .rev-ans-row{

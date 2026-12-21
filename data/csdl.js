@@ -105,7 +105,7 @@ window.SUBJECTS_DATA.csdl = {
   },
   {
     num: 12,
-    q: "Cho các phụ thuộc hàm sau\na,b -> c,d                   e,g,h -> f,j\na,c -> b,d                   p,q -> r,s\ne,f,g -> h,i                 s -> t\nf,g -> j                       q -> u\ng,h -> i\nPhát biểu nào sau đây mô tả đúng nhất quan hệ R(e,f,g,h,i,j)?",
+    q: "Cho các phụ thuộc hàm sau\na,b -> c,d\na,c -> b,d\ne,f,g -> h,i\nf,g -> j\ng,h -> i\ne,g,h -> f,j\np,q -> r,s\ns -> t\nq -> u\nPhát biểu nào sau đây mô tả đúng nhất quan hệ R(e,f,g,h,i,j)?",
     a: "R ở dạng chuẩn 1 (1NF)",
     b: "R ở dạng chuẩn 2 (2NF)",
     c: "R ở dạng chuẩn 3 (3NF)",
@@ -1471,7 +1471,7 @@ window.SUBJECTS_DATA.csdl = {
   },
   {
     num: 166,
-    q: "Xem các bảng sau rồi chọn phát biểu đúng:\nARTISTS\nAirtist_id Airtist_Name\n-----------------------------------\n1 Bono\n2 Cher\nALBUM\nartist_id Album_name\n------------------------------------\n3 Eat the rich",
+    q: "Xem các bảng sau rồi chọn phát biểu đúng:\nARTISTS\nAirtist_id Airtist_Name\n-----------------------------------\n1 Bono\n2 Cher\nALBUM\nartist_id Album_name\n------------------------------------\n3  Eat the rich",
     a: "Hình trên là ví dụ về một cơ sở dữ liệu chưa đảm bảo toàn vẹn tham chiếu",
     b: "Hình trên là ví dụ về một cơ sở dữ liệu chưa đảm bảo toàn vẹn thực thể",
     c: "Hình trên là ví dụ về một cơ sở dữ liệu chưa đảm bảo toàn vẹn miền",
@@ -1804,7 +1804,7 @@ window.SUBJECTS_DATA.csdl = {
   },
   {
     num: 203,
-    q: "Xét dữ liệu sau của bảng R:\nA B C\n1 1 2\n1 1 2\n1 1 3\nChọn tất cả các phương án đúng",
+    q: "Xét dữ liệu sau của bảng R:\nA B C\n-----\n1 1 2\n1 1 2\n1 1 3\nChọn tất cả các phương án đúng",
     a: "R không phải là một quan hệ",
     b: "R là một quan hệ",
     c: "R không có khóa",
@@ -1928,7 +1928,7 @@ window.SUBJECTS_DATA.csdl = {
   },
   {
     num: 218,
-    q: "Giả sử các quan hệ R(A,B) và S(B,C,D) như sau:\nR = A B\n1 2\n3 4\n5 6\nS = B C D\n4 5 1\n6 7 2\n8 9 3\nTính kết nối ngoài đầy đủ trên B, trong đó R là toán hạng trái và S là toán hạng phải. Tìm phát biểu đúng trong danh sách dưới đây.",
+    q: "Giả sử các quan hệ R(A,B) và S(B,C,D) như sau:\nR\nA B\n-----\n1 2\n3 4\n5 6\nS\nB C D\n-----\n4 5 1\n6 7 2\n8 9 3\nTính kết nối ngoài đầy đủ trên B, trong đó R là toán hạng trái và S là toán hạng phải. Tìm phát biểu đúng trong danh sách dưới đây.",
     a: "Kết quả kết nối ngoài đầy đủ có 6 bộ.",
     b: "Kết quả kết nối ngoài đầy đủ có 3 bộ.",
     c: "Kết quả kết nối ngoài đầy đủ có 4 bộ.",

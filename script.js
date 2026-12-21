@@ -323,7 +323,7 @@ function renderQ() {
   $('sc-ok').textContent = okCount;
   $('sc-bad').textContent = badCount;
   $('pbar').style.width = ((pos - 1) / total * 100) + '%';
-  $('q-text').textContent = q.question;
+  $('q-text').innerHTML = richText(q.question);
   // Multi-answer questions (ans like "bd"): toggle options freely, grade on "Xác nhận".
   const need = q.ans.length;
   $('q-hint').textContent = need > 1 ? `Chọn ${need} đáp án` : '';
@@ -424,6 +424,35 @@ function escHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// Question text as HTML. Plain-text data tables — a header line ("A B C"), a line of dashes,
+// then rows with the same number of columns — become real tables so the columns line up.
+// Cells are split on whitespace, or on runs of 2+ spaces in a line that has them ("3  Eat the rich").
+function richText(text) {
+  const lines = text.split('\n');
+  const cells = l => l.trim().split(/ {2,}/.test(l.trim()) ? / {2,}/ : /\s+/);
+  const parts = [];
+  let buf = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].trim() && /^\s*-{5,}\s*$/.test(lines[i + 1] || '')) {
+      const head = cells(lines[i]);
+      const rows = [];
+      let j = i + 2;
+      while (j < lines.length && lines[j].trim() && cells(lines[j]).length === head.length) rows.push(cells(lines[j++]));
+      if (head.length >= 2 && rows.length) {
+        if (buf.length) parts.push(escHtml(buf.join('\n')));
+        buf = [];
+        const tr = (r, tag) => `<tr>${r.map(c => `<${tag}>${escHtml(c)}</${tag}>`).join('')}</tr>`;
+        parts.push(`<table class="data-tbl"><thead>${tr(head, 'th')}</thead><tbody>${rows.map(r => tr(r, 'td')).join('')}</tbody></table>`);
+        i = j - 1;
+        continue;
+      }
+    }
+    buf.push(lines[i]);
+  }
+  if (buf.length) parts.push(escHtml(buf.join('\n')));
+  return parts.join('');
+}
+
 function buildReviewList(filter) {
   activeFilter = filter;
   document.querySelectorAll('.f-tab').forEach(t => t.classList.toggle('active', t.dataset.filter === filter));
@@ -457,7 +486,7 @@ function buildReviewList(filter) {
         <span class="rev-num">Câu ${item.num}</span>
         <span class="rev-status ${item.isOk ? 'sok' : 'sbad'}">${item.isOk ? '✓ Đúng' : '✗ Sai'}</span>
       </div>
-      <div class="rev-q">${escHtml(item.question)}</div>
+      <div class="rev-q">${richText(item.question)}</div>
       <div class="rev-answers">${answersHtml}</div>`;
 
     container.appendChild(div);

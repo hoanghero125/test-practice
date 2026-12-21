@@ -3,8 +3,8 @@
 > Trắc nghiệm PTIT — multi-subject. Currently ships:
 > - **Kinh tế chính trị Mác - Lênin** — 463 câu, chia 6 chương
 > - **Triết học Mác - Lênin** — 481 câu, chia 3 chương
-> - **Cơ sở dữ liệu** (thầy Hóa) — 224 câu
-> - **Mạng máy tính** (default) — 349 câu (tiếng Anh), chia 5 chương
+> - **Cơ sở dữ liệu** (thầy Hóa, default) — 224 câu (tiếng Việt)
+> - **Mạng máy tính** — 349 câu (tiếng Anh), chia 5 chương
 > - **Pháp Luật Đại Cương** — 421 câu
 
 ## Tính năng
@@ -35,7 +35,7 @@ scripts/
   parse_triet_hoc.py    # Mistral OCR markdown → data/triet_hoc.js
   parse_ktct.py         # Ngân-hàng-KTCTML.pdf → data/ktct.js
   parse_csdl.py         # 240_cau_li_thuyet_CSDL_HÓA.pdf (red = answer) → scripts/csdl_raw.json
-  build_csdl.py         # csdl_raw.json + dedupe/OCR/answer fixes → data/csdl.js
+  build_csdl.py         # csdl_raw.json + dedupe/OCR/answer fixes + csdl_vi.json (bản dịch tiếng Việt) → data/csdl.js
   build_mmt.py          # Computer-Networks-QA.csv + Computer-Networks-QA-bo-sung.csv → data/mmt.js
   parse_pdf.py          # older text-only parser
 question/

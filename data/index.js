@@ -13,4 +13,4 @@ const SUBJECT_GROUPS = [
   { label: 'Huawei ICT', subjects: ['huawei'] },
 ];
 const SUBJECT_ORDER = SUBJECT_GROUPS.flatMap(g => g.subjects);
-const DEFAULT_SUBJECT = 'mmt';
+const DEFAULT_SUBJECT = 'csdl';

@@ -1,7 +1,8 @@
 // ── State ──
 let batchSize = 25, rangeIdx = 0, shuffleQ = false, shuffleA = false, randomMode = false;
-let quizQs = [], cur = 0, answered = false, okCount = 0, badCount = 0;
-let history = [];
+// quizQs[i]: { num, question, opts, ans, explain,
+//              selected: null until graded, then the picked keys; draft: multi-answer picks not yet submitted }
+let quizQs = [], cur = 0;
 let currentSubject = 'csdl';
 let splitByChapter = false;
 let currentChapter = null;
@@ -299,12 +300,24 @@ function startQuiz() {
   quizQs = batch.map(q => {
     let opts = ['a', 'b', 'c', 'd', 'e'].filter(k => q[k]).map(k => ({ key: k, text: q[k] }));
     if (shuffleA) opts = shuffleOptions(opts);
-    return { num: q.num, question: q.q, opts, ans: q.ans };
+    return { num: q.num, question: q.q, opts, ans: q.ans, explain: explainFor(currentSubject, q), selected: null, draft: [] };
   });
 
-  cur = 0; okCount = 0; badCount = 0; answered = false; history = [];
+  cur = 0;
   showScreen('quiz');
   renderQ();
+}
+
+// Explanations live in data/explain/<subject>.js as { num: { p: <start of the question>, e: <text> } }.
+// The prefix guards against a renumbered question bank showing the wrong explanation.
+function explainFor(subject, q) {
+  const x = ((window.EXPLAIN_DATA || {})[subject] || {})[q.num];
+  if (!x) return '';
+  if (!q.q.startsWith(x.p)) {
+    console.warn(`Giải thích ${subject} #${q.num} không khớp với câu hỏi — bỏ qua`);
+    return '';
+  }
+  return x.e;
 }
 
 $('btn-start').addEventListener('click', startQuiz);
@@ -313,107 +326,158 @@ $('btn-home2').addEventListener('click', () => showScreen('home'));
 $('btn-retry').addEventListener('click', startQuiz);
 
 // ── Render question ──
-function renderQ() {
+const LABELS = ['A', 'B', 'C', 'D', 'E'];
+const isGraded = q => Array.isArray(q.selected);
+const isCorrect = q => isGraded(q) && q.selected.length === q.ans.length && q.selected.every(k => q.ans.includes(k));
+function tally() {
+  let ok = 0, bad = 0;
+  for (const q of quizQs) if (isGraded(q)) isCorrect(q) ? ok++ : bad++;
+  return { ok, bad };
+}
+
+// animate: false when re-drawing the same question (after a pick or grading), so it doesn't flicker.
+function renderQ(animate = true) {
   const q = quizQs[cur];
   const total = quizQs.length;
-  const pos = cur + 1;
-
-  $('qc-cur').textContent = pos;
-  $('qc-tot').textContent = total;
-  $('sc-ok').textContent = okCount;
-  $('sc-bad').textContent = badCount;
-  $('pbar').style.width = ((pos - 1) / total * 100) + '%';
-  $('q-text').innerHTML = richText(q.question);
-  // Multi-answer questions (ans like "bd"): toggle options freely, grade on "Xác nhận".
+  const graded = isGraded(q);
   const need = q.ans.length;
+  const { ok, bad } = tally();
+
+  $('qc-cur').textContent = cur + 1;
+  $('qc-tot').textContent = total;
+  $('sc-ok').textContent = ok;
+  $('sc-bad').textContent = bad;
+  $('pbar').style.width = ((ok + bad) / total * 100) + '%';
+  if (animate) {
+    $('q-text').innerHTML = richText(q.question);
+    const card = document.querySelector('.q-card');
+    card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+  }
+  // Multi-answer questions (ans like "bd"): toggle options freely, grade on "Xác nhận".
   $('q-hint').textContent = need > 1 ? `Chọn ${need} đáp án` : '';
   $('q-hint').style.display = need > 1 ? '' : 'none';
 
-  const posLabels = ['A', 'B', 'C', 'D', 'E'];
   const container = $('options');
   container.innerHTML = '';
-  const picked = [];
-  const submit = $('btn-submit');
-  const refreshSubmit = () => {
-    submit.disabled = picked.length === 0;
-    submit.textContent = `Xác nhận (${picked.length}/${need})`;
-  };
-  submit.className = need > 1 ? 'next-btn show' : 'next-btn';
-  submit.onclick = () => {
-    if (answered || picked.length === 0) return;
-    submit.className = 'next-btn';
-    answer(picked, q);
-  };
-  refreshSubmit();
   q.opts.forEach((opt, i) => {
     const btn = document.createElement('button');
     btn.className = 'opt-btn';
     btn.dataset.key = opt.key;
-    btn.style.animationDelay = (i * 0.06) + 's';
-    btn.innerHTML = `<span class="opt-key">${posLabels[i]}</span><span class="opt-text">${escHtml(opt.text)}</span>`;
-    btn.addEventListener('click', () => {
-      if (answered) return;
-      if (need === 1) return answer([opt.key], q);
-      const at = picked.indexOf(opt.key);
-      if (at >= 0) picked.splice(at, 1); else picked.push(opt.key);
-      btn.classList.toggle('state-picked', at < 0);
-      refreshSubmit();
-    });
+    if (animate) btn.style.animationDelay = (i * 0.05) + 's';
+    else btn.style.animation = 'none';
+    let mark = LABELS[i];
+    if (graded) {
+      btn.disabled = true;
+      if (q.ans.includes(opt.key)) { btn.classList.add('state-correct'); mark = '✓'; }
+      else if (q.selected.includes(opt.key)) { btn.classList.add('state-wrong'); mark = '✗'; }
+      else btn.classList.add('state-dim');
+    } else {
+      if (q.draft.includes(opt.key)) btn.classList.add('state-picked');
+      btn.addEventListener('click', () => pickOption(i));
+    }
+    btn.innerHTML = `<span class="opt-key">${mark}</span><span class="opt-text">${escHtml(opt.text)}</span>`;
     container.appendChild(btn);
   });
 
-  $('btn-next').className = 'next-btn';
-  $('btn-next').textContent = 'Câu tiếp theo →';
-  answered = false;
+  const submit = $('btn-submit');
+  submit.classList.toggle('show', !graded && need > 1);
+  submit.disabled = q.draft.length === 0;
+  submit.textContent = `Xác nhận (${q.draft.length}/${need})`;
+
+  renderFeedback(q);
+
+  $('btn-prev').classList.toggle('show', cur > 0);
+  const next = $('btn-next');
+  next.classList.toggle('show', graded);
+  next.textContent = cur === total - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
+
+  const n = q.opts.length;
+  $('kbd-hint').innerHTML =
+    `<span><kbd>1</kbd>–<kbd>${n}</kbd> chọn ${LABELS[0]}–${LABELS[n - 1]}</span>` +
+    `<span><kbd>Enter</kbd> ${need > 1 ? 'xác nhận / ' : ''}câu tiếp</span>` +
+    `<span><kbd>←</kbd> <kbd>→</kbd> chuyển câu</span>`;
+}
+
+function renderFeedback(q) {
+  const fb = $('feedback');
+  if (!isGraded(q)) { fb.className = 'feedback'; fb.innerHTML = ''; return; }
+  const ok = isCorrect(q);
+  const letters = q.opts.map((o, i) => q.ans.includes(o.key) ? LABELS[i] : null).filter(Boolean).join(', ');
+  fb.className = 'feedback show ' + (ok ? 'fb-ok' : 'fb-bad');
+  fb.innerHTML = `
+    <div class="fb-head">
+      <span class="fb-verdict">${ok ? '✓ Chính xác' : '✗ Chưa chính xác'}</span>
+      <span class="fb-ans">Đáp án đúng: <strong>${letters}</strong></span>
+    </div>` +
+    (q.explain ? `<div class="fb-body"><div class="fb-label">Giải thích</div><div class="fb-text">${richText(q.explain)}</div></div>` : '');
 }
 
 // ── Answer ──
-// selected: array of option keys; q.ans: string of correct keys ("b" or "bd")
-function answer(selected, q) {
-  if (answered) return;
-  answered = true;
-
-  const correct = q.ans.split('');
-  const isOk = selected.length === correct.length && selected.every(k => correct.includes(k));
-  if (isOk) okCount++; else badCount++;
-  $('sc-ok').textContent = okCount;
-  $('sc-bad').textContent = badCount;
-
-  const textOf = k => (q.opts.find(o => o.key === k) || {}).text || '';
-  history.push({
-    num: q.num,
-    question: q.question,
-    picks: selected.map(k => ({ text: textOf(k), ok: correct.includes(k) })),
-    missed: correct.filter(k => !selected.includes(k)).map(textOf),
-    isOk
-  });
-
-  $('options').querySelectorAll('.opt-btn').forEach(btn => {
-    btn.disabled = true;
-    btn.classList.remove('state-picked');
-    const keyEl = btn.querySelector('.opt-key');
-    const key = btn.dataset.key;
-    if (correct.includes(key)) {
-      btn.classList.add('state-correct');
-      keyEl.textContent = '✓';
-    } else if (selected.includes(key)) {
-      btn.classList.add('state-wrong');
-      keyEl.textContent = '✗';
-    }
-  });
-
-  const nextBtn = $('btn-next');
-  nextBtn.classList.add('show');
-  if (cur === quizQs.length - 1) nextBtn.textContent = 'Xem kết quả →';
+// i: displayed position. Single-answer questions are graded at once; multi-answer ones toggle a pick.
+function pickOption(i) {
+  const q = quizQs[cur];
+  if (isGraded(q) || i >= q.opts.length) return;
+  const key = q.opts[i].key;
+  if (q.ans.length === 1) return grade([key]);
+  const at = q.draft.indexOf(key);
+  if (at >= 0) q.draft.splice(at, 1); else q.draft.push(key);
+  renderQ(false);
 }
 
-$('btn-next').addEventListener('click', () => {
+function grade(selected) {
+  const q = quizQs[cur];
+  if (isGraded(q) || selected.length === 0) return;
+  q.selected = selected.slice();
+  q.draft = [];
+  renderQ(false);
+  const fb = $('feedback');
+  if (fb.getBoundingClientRect().bottom > window.innerHeight) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Forward only past a graded question; back freely.
+function goNext() {
+  if (!isGraded(quizQs[cur])) return;
   if (cur < quizQs.length - 1) {
     cur++;
     renderQ();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else {
     showResult();
+  }
+}
+
+function goPrev() {
+  if (cur === 0) return;
+  cur--;
+  renderQ();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('btn-submit').addEventListener('click', () => grade(quizQs[cur].draft));
+$('btn-next').addEventListener('click', goNext);
+$('btn-prev').addEventListener('click', goPrev);
+
+// Keyboard (quiz screen only): 1–5 pick by displayed position, Enter submit/next, ← → navigate.
+document.addEventListener('keydown', e => {
+  if (!$('quiz').classList.contains('active') || !quizQs[cur]) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest && e.target.closest('input, select, textarea')) return;
+  const q = quizQs[cur];
+  if (/^[1-9]$/.test(e.key)) {
+    e.preventDefault();
+    if (!e.repeat) pickOption(Number(e.key) - 1);
+  } else if (e.key === 'Enter') {
+    if (e.target.id === 'btn-back') return;
+    e.preventDefault();  // a focused button would otherwise also fire its click → double step
+    if (e.repeat) return;
+    if (isGraded(q)) goNext();
+    else if (q.draft.length) grade(q.draft);
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    goNext();
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    goPrev();
   }
 });
 
@@ -457,7 +521,8 @@ function buildReviewList(filter) {
   activeFilter = filter;
   document.querySelectorAll('.f-tab').forEach(t => t.classList.toggle('active', t.dataset.filter === filter));
 
-  const items = filter === 'all' ? history : filter === 'ok' ? history.filter(h => h.isOk) : history.filter(h => !h.isOk);
+  const done = quizQs.filter(isGraded);
+  const items = filter === 'all' ? done : done.filter(q => isCorrect(q) === (filter === 'ok'));
   const container = $('review-list');
   container.innerHTML = '';
 
@@ -466,9 +531,11 @@ function buildReviewList(filter) {
     return;
   }
 
-  items.forEach((item, idx) => {
+  items.forEach((q, idx) => {
+    const isOk = isCorrect(q);
+    const textOf = k => q.opts.find(o => o.key === k).text;
     const div = document.createElement('div');
-    div.className = 'rev-item ' + (item.isOk ? 'item-ok' : 'item-bad');
+    div.className = 'rev-item ' + (isOk ? 'item-ok' : 'item-bad');
     div.style.animationDelay = (idx * 0.03) + 's';
     div.style.animation = 'fadeUp .25s ease both';
 
@@ -478,16 +545,17 @@ function buildReviewList(filter) {
         <span class="rev-icon">${ok ? '✓' : '✗'}</span>
       </div>`;
     // what was picked (✓/✗ each), then any correct options that were missed
-    let answersHtml = item.picks.map(p => row(p.text, p.ok)).join('')
-      + item.missed.map(t => row(t, true)).join('');
+    const answersHtml = q.selected.map(k => row(textOf(k), q.ans.includes(k))).join('')
+      + [...q.ans].filter(k => !q.selected.includes(k)).map(k => row(textOf(k), true)).join('');
 
     div.innerHTML = `
       <div class="rev-top">
-        <span class="rev-num">Câu ${item.num}</span>
-        <span class="rev-status ${item.isOk ? 'sok' : 'sbad'}">${item.isOk ? '✓ Đúng' : '✗ Sai'}</span>
+        <span class="rev-num">Câu ${q.num}</span>
+        <span class="rev-status ${isOk ? 'sok' : 'sbad'}">${isOk ? '✓ Đúng' : '✗ Sai'}</span>
       </div>
-      <div class="rev-q">${richText(item.question)}</div>
-      <div class="rev-answers">${answersHtml}</div>`;
+      <div class="rev-q">${richText(q.question)}</div>
+      <div class="rev-answers">${answersHtml}</div>` +
+      (q.explain ? `<details class="rev-explain"><summary>Giải thích</summary><div class="fb-text">${richText(q.explain)}</div></details>` : '');
 
     container.appendChild(div);
   });
@@ -522,6 +590,7 @@ document.querySelectorAll('.f-tab').forEach(tab => {
 
 function showResult() {
   const total = quizQs.length;
+  const { ok: okCount, bad: badCount } = tally();
   const pct = Math.round(okCount / total * 100);
   const emoji = pct >= 90 ? '🏆' : pct >= 75 ? '🎯' : pct >= 60 ? '📖' : pct >= 40 ? '💪' : '🔄';
   const title = pct >= 90 ? 'Xuất sắc!' : pct >= 75 ? 'Hoàn thành tốt!' : pct >= 60 ? 'Khá tốt!' : pct >= 40 ? 'Cần cố gắng thêm!' : 'Tiếp tục ôn luyện!';
@@ -533,8 +602,7 @@ function showResult() {
   $('res-bad').textContent = badCount;
   $('res-pct').textContent = pct + '%';
 
-  const wrongCount = history.filter(h => !h.isOk).length;
-  $('rh-counts').textContent = `${total} câu · ${wrongCount} câu sai`;
+  $('rh-counts').textContent = `${total} câu · ${badCount} câu sai`;
 
   buildReviewList('all');
   showScreen('result');

@@ -226,6 +226,45 @@ body{
 .opt-btn.state-correct .opt-key{background:var(--correct);border-color:var(--correct);color:#fff}
 .opt-btn.state-wrong{background:var(--wrong-bg);border-color:var(--wrong-border)}
 .opt-btn.state-wrong .opt-key{background:var(--wrong);border-color:var(--wrong);color:#fff}
+.opt-btn.state-dim{opacity:.55}
+
+/* feedback + explanation, shown once a question is graded */
+.feedback{display:none;margin-bottom:14px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface);overflow:hidden}
+.feedback.show{display:block;animation:fadeUp .2s ease}
+.fb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;font-size:14px}
+.fb-ok .fb-head{background:var(--correct-bg);border-bottom:1px solid var(--correct-border)}
+.fb-bad .fb-head{background:var(--wrong-bg);border-bottom:1px solid var(--wrong-border)}
+.feedback:not(:has(.fb-body)) .fb-head{border-bottom:none}
+.fb-verdict{font-weight:700}
+.fb-ok .fb-verdict{color:var(--correct)}
+.fb-bad .fb-verdict{color:var(--wrong)}
+.fb-ans{color:var(--text-muted);font-size:13px}
+.fb-ans strong{color:var(--text)}
+.fb-body{padding:14px 18px 16px}
+.fb-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);opacity:.85;margin-bottom:8px}
+.fb-text{font-size:14.5px;line-height:1.75;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* prev / next */
+.quiz-nav{display:flex;gap:10px}
+.quiz-nav .next-btn{flex:1}
+.nav-btn{
+  display:none;padding:15px 20px;background:transparent;border:1px solid var(--border);color:var(--text-muted);
+  border-radius:var(--radius);font-family:'Be Vietnam Pro',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .15s;margin-bottom:12px;white-space:nowrap;
+}
+.nav-btn.show{display:block}
+.nav-btn:hover{border-color:var(--border2);color:var(--text)}
+
+/* keyboard hints: only where there is a real keyboard + mouse */
+.kbd-hint{display:none}
+@media (hover:hover) and (pointer:fine){
+  .kbd-hint{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin-top:6px;font-size:12px;color:var(--text-dim)}
+}
+kbd{
+  display:inline-block;min-width:20px;padding:1px 6px;margin:0 1px;text-align:center;
+  font-family:'Be Vietnam Pro',sans-serif;font-size:11px;font-weight:600;color:var(--text-muted);
+  background:var(--surface2);border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;
+}
 
 
 .next-btn{
@@ -308,9 +347,23 @@ body{
 .rev-status.sbad{color:var(--wrong);background:var(--wrong-bg);border:1px solid var(--wrong-border)}
 
 .rev-q{font-size:14px;line-height:1.6;color:var(--text);margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.data-tbl{border-collapse:collapse;margin:4px 0;font-variant-numeric:tabular-nums;white-space:normal}
-.data-tbl th,.data-tbl td{border:1px solid var(--border2);padding:1px 14px;text-align:center;line-height:1.6}
-.data-tbl th{color:var(--gold);font-weight:600;background:var(--surface2)}
+.data-tbl{
+  border-collapse:separate;border-spacing:0;margin:8px 0 10px;font-size:14px;
+  font-variant-numeric:tabular-nums;white-space:normal;
+  border:1px solid var(--border2);border-radius:8px;overflow:hidden;
+}
+.data-tbl th,.data-tbl td{padding:5px 18px;text-align:center;line-height:1.5;border-bottom:1px solid var(--border)}
+.data-tbl th + th,.data-tbl td + td{border-left:1px solid var(--border)}
+.data-tbl tbody tr:last-child td{border-bottom:none}
+.data-tbl th{color:var(--gold);font-weight:700;background:var(--surface2);border-bottom-color:var(--border2)}
+.data-tbl tbody tr:nth-child(even) td{background:rgba(196,163,82,0.04)}
+
+.rev-explain{margin-top:10px;border-top:1px dashed var(--border);padding-top:8px}
+.rev-explain summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.85;list-style:none}
+.rev-explain summary::-webkit-details-marker{display:none}
+.rev-explain summary::before{content:'▸ ';}
+.rev-explain[open] summary::before{content:'▾ ';}
+.rev-explain .fb-text{font-size:13.5px;margin-top:8px}
 
 .rev-answers{display:flex;flex-direction:column;gap:7px}
 .rev-ans-row{

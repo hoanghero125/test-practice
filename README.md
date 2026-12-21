@@ -3,7 +3,7 @@
 > Trắc nghiệm PTIT — multi-subject. Currently ships:
 > - **Kinh tế chính trị Mác - Lênin** — 463 câu, chia 6 chương
 > - **Triết học Mác - Lênin** — 481 câu, chia 3 chương
-> - **Cơ sở dữ liệu** (thầy Hóa, default) — 224 câu (tiếng Việt)
+> - **Cơ sở dữ liệu** (thầy Hóa, default) — 224 câu (tiếng Việt), có giải thích đáp án
 > - **Mạng máy tính** — 349 câu (tiếng Anh), chia 5 chương
 > - **Pháp Luật Đại Cương** — 421 câu
 
@@ -14,8 +14,12 @@
 - Số câu: 25 / 50 / 100 / Tất cả / **Theo chương** (Triết, KTCT, MMT)
 - Xáo thứ tự câu hỏi / đáp án — phương án tham chiếu ("Both A and C", "Cả A, B, C", "All of the above", "Tất cả đều sai") luôn ở cuối, chữ cái được đánh lại theo vị trí sau khi xáo
 - Câu có 2–5 phương án; câu nhiều đáp án đúng ("Chọn 2 đáp án"): chọn/bỏ chọn tự do, bấm **Xác nhận** để chấm, chỉ đúng khi chọn trúng tất cả và không thừa
+- **Giải thích đáp án**: chấm xong mỗi câu sẽ hiện kết quả, đáp án đúng (theo chữ cái đang hiển thị) và phần giải thích vì sao đúng/sai (hiện có cho CSDL)
+- **Đi lùi / xem lại**: nút "← Câu trước" để xem lại câu đã làm (đã khoá, không chấm lại); chỉ tiến sang câu sau khi câu hiện tại đã làm
+- **Phím tắt** (máy tính): `1`–`5` chọn A–E (câu nhiều đáp án: bật/tắt), `Enter` xác nhận / câu tiếp, `←` `→` chuyển câu
+- Bảng dữ liệu dạng văn bản trong đề (dòng tiêu đề + dòng `-----`) được hiển thị thành bảng
 - Light/dark mode toggle
-- Review chi tiết sau khi làm bài (lọc Đúng/Sai)
+- Review chi tiết sau khi làm bài (lọc Đúng/Sai), kèm giải thích
 
 ## Cấu trúc
 
@@ -30,6 +34,8 @@ data/
   ktct.js               # Kinh tế chính trị questions (with chapter field on each)
   csdl.js               # Cơ sở dữ liệu questions
   mmt.js                # Mạng máy tính questions (with chapter field on each)
+  explain/
+    csdl.js             # Giải thích đáp án CSDL: EXPLAIN_DATA.csdl[num] = { p: đầu câu hỏi, e: giải thích }
 scripts/
   generate_quiz.py      # PDF → data/<subject>.js (subject object form)
   parse_triet_hoc.py    # Mistral OCR markdown → data/triet_hoc.js
@@ -77,6 +83,22 @@ App sẽ tự động hiện nút **"Theo chương"** trong Số câu.
 - Phương án là các trường `a`–`e`; chỉ những trường có giá trị mới được hiển thị (2–5 phương án).
 - `ans` có thể gồm nhiều chữ cái, ví dụ `ans: "bd"`: app hiện "Chọn 2 đáp án", người dùng chọn/bỏ chọn rồi bấm "Xác nhận"; chỉ tính đúng khi tập đã chọn đúng bằng tập đáp án.
 - Câu hỏi/phương án được hiển thị nguyên dạng (giữ xuống dòng, không parse HTML), nên có thể chứa bảng dữ liệu, SQL, XML.
+
+## Giải thích đáp án
+
+Giải thích để riêng trong `data/explain/<subject>.js` (không nằm trong file câu hỏi, vì file câu hỏi được build lại từ script):
+
+```js
+window.EXPLAIN_DATA = window.EXPLAIN_DATA || {};
+window.EXPLAIN_DATA.<subject> = {
+  "1": { "p": "<40 ký tự đầu của câu hỏi>", "e": "<giải thích>" },
+  ...
+};
+```
+
+- Thêm `<script src="data/explain/<subject>.js"></script>` vào `index.html` trước `data/index.js`. Môn không có file giải thích thì chỉ hiện đúng/sai.
+- `p` dùng để kiểm tra khớp: nếu câu hỏi bị đánh số lại, giải thích không khớp sẽ bị bỏ qua (có cảnh báo trong console) thay vì hiện nhầm.
+- **Không nhắc chữ cái phương án** trong giải thích (A, B, "đáp án C"…) vì phương án có thể bị xáo — hãy gọi phương án bằng nội dung.
 
 ## Cập nhật câu hỏi
 

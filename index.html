@@ -102,7 +102,14 @@
 
   <button class="next-btn" id="btn-submit">Xác nhận</button>
 
-  <button class="next-btn" id="btn-next">Câu tiếp theo →</button>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+
+  <div class="quiz-nav">
+    <button class="nav-btn" id="btn-prev">← Câu trước</button>
+    <button class="next-btn" id="btn-next">Câu tiếp theo →</button>
+  </div>
+
+  <div class="kbd-hint" id="kbd-hint"></div>
 </div>
 
 <!-- ── RESULT / SUMMARY ── -->
@@ -174,6 +181,7 @@
 <script src="data/csdl.js"></script>
 <script src="data/mmt.js"></script>
 <script src="data/huawei.js"></script>
+<script src="data/explain/csdl.js"></script>
 <script src="data/index.js"></script>
 <script src="script.js"></script>
 </body>

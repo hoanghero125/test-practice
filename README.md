@@ -3,9 +3,9 @@
 > Trắc nghiệm PTIT — multi-subject. Currently ships:
 > - **Kinh tế chính trị Mác - Lênin** — 463 câu, chia 6 chương
 > - **Triết học Mác - Lênin** — 481 câu, chia 3 chương
-> - **Cơ sở dữ liệu** (thầy Hóa, default) — 224 câu (tiếng Việt), có giải thích đáp án
+> - **Cơ sở dữ liệu** (thầy Hóa) — 224 câu (tiếng Việt), có giải thích đáp án
 > - **Mạng máy tính** — 349 câu (tiếng Anh), chia 5 chương, có giải thích đáp án
-> - **Cơ sở an toàn thông tin** — 461 câu (tiếng Việt), chia 6 chương, có giải thích đáp án
+> - **Cơ sở an toàn thông tin** (default) — 461 câu (tiếng Việt), chia 6 chương, có giải thích đáp án
 > - **Pháp Luật Đại Cương** — 421 câu
 
 ## Tính năng

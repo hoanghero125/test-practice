@@ -3,7 +3,7 @@ let batchSize = 25, rangeIdx = 0, shuffleQ = false, shuffleA = false, randomMode
 // quizQs[i]: { num, question, opts, ans, explain,
 //              selected: null until graded, then the picked keys; draft: multi-answer picks not yet submitted }
 let quizQs = [], cur = 0;
-let currentSubject = 'csdl';
+let currentSubject = 'csattt';
 let splitByChapter = false;
 let currentChapter = null;
 

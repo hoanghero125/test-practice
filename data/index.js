@@ -8,7 +8,7 @@ const SUBJECTS = (window.SUBJECTS_DATA && window.SUBJECTS_DATA.triet_hoc)
 
 // Dropdown groups (rendered as <optgroup>), top to bottom.
 const SUBJECT_GROUPS = [
-  { label: 'Năm 3', subjects: ['ktct', 'csdl', 'mmt'] },
+  { label: 'Năm 3', subjects: ['ktct', 'csdl', 'mmt', 'csattt'] },
   { label: 'Năm 2', subjects: ['triet_hoc', 'pldc'] },
   { label: 'Huawei ICT', subjects: ['huawei'] },
 ];

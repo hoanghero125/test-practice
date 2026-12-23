@@ -25,12 +25,13 @@ function shuffle(a) {
 // Options that refer to other options: by letter ("Both A and C", "Cả A, B, C đều sai") or by
 // position ("All of the above", "Tất cả đều sai"). The patterns match the whole option so that
 // e.g. CSDL attribute lists ("{A, B, C}", "SELECT A, B") are never mistaken for references.
-const OPT_LETTER_REF = /^((?:[Bb]oth|[Nn]either|[Aa]ny of|[Aa]ll of|[Cc]ả|[Gg]ồm)\s+)([A-E](?:\s*(?:,|and|or|nor|và|hoặc)\s*[A-E])+)(\s*(?:are correct|are wrong|đều đúng|đều sai|sai|là đúng|, alone or combined)?\.?)$/;
+const OPT_LETTER_REF = /^((?:[Bb]oth|[Nn]either|[Aa]ny of|[Aa]ll of|[Cc]ả|[Gg]ồm)\s+)([A-E](?:\s*(?:,|and|or|nor|và|hoặc)\s*[A-E])+)(\s*(?:are correct|are wrong|đều đúng|đều sai|đúng|sai|là đúng|, alone or combined)?\.?)$/;
 const OPT_META = [
   /^(all|none) of (the )?(above|others?|other three)\.?$/i,
   /^(neither|both|none|all three|all are (correct|wrong)|both are (correct|wrong)|both cases|neither case)\.?$/i,
-  /^(tất cả|các)\s.*(đều|đếu)\s+(không\s+)?(đúng|sai)\.?$/iu,
-  /^tất cả các (phương án|đáp án) trên\.?$/iu,
+  /^(tất cả|các|cả [23])\s.*(đều|đếu)\s+(không\s+)?(đúng|sai)\.?$/iu,
+  /^(tất cả các|cả [23]) (phương án|đáp án|ý|hệ thống)( trên)?\.?$/iu,
+  /^không có phương án nào đúng\.?$/iu,
 ];
 const isRefOption = t => OPT_LETTER_REF.test(t.trim()) || OPT_META.some(r => r.test(t.trim()));
 
